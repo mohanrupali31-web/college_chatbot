@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Changu Kana Thakur College of Arts, Commerce and Science (Autonomous), Panvel - Contact</title>
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30,60,114,0.95);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width:1200px;
+            margin:0 auto;
+            padding:0 2rem;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo {
+            font-size:1.8rem;
+            font-weight:bold;
+            color:#ffd700;
+        }
+
+        .nav-menu {
+            display:flex;
+            list-style:none;
+            gap:2rem;
+        }
+
+        .nav-menu a {
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        .nav-menu a:hover { color:#ffd700; }
+
+        /* ================= SECTION ================= */
+
+        .section {
+            padding:6rem 2rem 4rem;
+            max-width:1200px;
+            margin:0 auto;
+            text-align:center;
+        }
+
+        .section h2 {
+            font-size:2.8rem;
+            margin-bottom:2rem;
+            color:#ffd700;
+        }
+
+        .content-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:2rem;
+            margin-top:2rem;
+            text-align:left;
+        }
+
+        .card {
+            background:rgba(255,255,255,0.1);
+            padding:2rem;
+            border-radius:15px;
+            border:1px solid rgba(255,255,255,0.2);
+        }
+
+        .card h3 {
+            font-size:1.6rem;
+            margin-bottom:1rem;
+            color:#ffd700;
+        }
+
+        .card ul {
+            list-style:none;
+            padding-left:0;
+        }
+
+        .card ul li {
+            margin-bottom:10px;
+            font-size:16px;
+        }
+
+        iframe {
+            border:0;
+            border-radius:12px;
+            width:100%;
+            height:250px;
+            margin-top:15px;
+        }
+
+        .button {
+            display:inline-block;
+            padding:10px 20px;
+            font-weight:bold;
+            border-radius:8px;
+            margin-top:15px;
+            margin-right:10px;
+            text-decoration:none;
+        }
+
+        .directions { background:#ffd700; color:#1e3c72; }
+        .map-open { background:white; color:#1e3c72; }
+
+        /* ================= CHAT ================= */
+
+        
+        .user { background:#1e3c72; color:white; margin-left:auto; }
+       
+
+        .input-area {
+            display:flex;
+            padding:10px;
+            background:white;
+        }
+
+        .input-area input {
+            flex:1;
+            padding:10px;
+            border-radius:20px;
+            border:1px solid #ddd;
+        }
+
+        .input-area button {
+            margin-left:10px;
+            padding:10px 15px;
+            border:none;
+            border-radius:20px;
+            background:#1e3c72;
+            color:white;
+            cursor:pointer;
+        }
+
+        @media (max-width:768px){
+            .content-grid { grid-template-columns:1fr; }
+        }
+    </style>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Changu Kana Thakur College</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="institutional_heads.html">Heads</a></li>
+            <li><a href="contact.html">Contact</a></li>
+                <li><a href="Admissions.html">Admission</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="section">
+    <h2>Contact Information</h2>
+
+    <div class="content-grid">
+
+        <!-- COMMUNICATION -->
+        <div class="card">
+            <h3>📧 Communication</h3>
+            <ul>
+                <li>📧 admission@cktcollege.edu.in</li>
+                <li>📧 info@cktcollege.edu.in</li>
+                <li>📞 (022) 27464193</li>
+                <li>📞 (022) 27455760</li>
+                <li>📧 principalckthakurcollege@rediffmail.com</li>
+                <li>📧 principal@ckthakurcollege.net</li>
+            </ul>
+        </div>
+
+        <!-- LOCATION -->
+        <div class="card">
+            <h3>📍 Location</h3>
+            <p>
+                Changu Kana Thakur College of Arts, Commerce and Science (Autonomous)<br>
+                Plot No-01, Sector-11, Khanda Colony,<br>
+                New Panvel (W), Maharashtra – 410206<br>
+                Mon-Sat: 9AM - 6PM
+            </p>
+
+            <!-- Correct Google Map iframe -->
+            <iframe src="https://www.google.com/maps?q=Changu+Kana+Thakur+College+of+Arts,+Commerce+and+Science+(Autonomous),+Khanda+Colony,+New+Panvel,+Maharashtra,+India&output=embed"></iframe>
+
+            <!-- Correct Buttons -->
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Changu+Kana+Thakur+College+of+Arts,+Commerce+and+Science+(Autonomous),+Khanda+Colony,+New+Panvel,+Maharashtra,+India"
+               target="_blank"
+               class="button directions">
+               🚗 Get Directions
+            </a>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Changu+Kana+Thakur+College+of+Arts,+Commerce+and+Science+(Autonomous),+Khanda+Colony,+New+Panvel,+Maharashtra,+India"
+               target="_blank"
+               class="button map-open">
+               📍 Open in Google Maps
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= CHAT ================= -->
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Changu Kana Thakur College - Courses</title>
+    <style>
+        /* --- Same CSS as index.html --- */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family: Arial,sans-serif; background:linear-gradient(135deg,#1e3c72,#2a5298); color:white; line-height:1.6; }
+         .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 60, 114, 0.98);
+            z-index: 1000;
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700 !important;
+            text-decoration: none !important;
+            cursor: pointer;
+            padding: 10px 0;
+        }
+
+        .logo:hover {
+            color: #fff !important;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: white !important;
+            text-decoration: none !important;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: block;
+            cursor: pointer !important;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700 !important;
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .section { padding:6rem 2rem 4rem; max-width:1200px; margin:0 auto; text-align:center; }
+        .section h2 { font-size:2.8rem; margin-bottom:2rem; color:#ffd700; }
+        .content-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(350px,1fr)); gap:2rem; margin-top:2rem; }
+        .card { background: rgba(255,255,255,0.1); padding:2rem; border-radius:15px; border:1px solid rgba(255,255,255,0.2); transition:transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform:translateY(-10px); box-shadow:0 15px 30px rgba(0,0,0,0.3); }
+        .card h3 { font-size:1.6rem; margin-bottom:1rem; color:#ffd700; }
+        .card ul { text-align:left; list-style:none; }
+        .card li { margin:0.8rem 0; padding:0.8rem; background: rgba(255,255,255,0.1); border-radius:10px; display:flex; align-items:center; gap:1rem; }
+        
+        .user { background:#1e3c72; color:white; margin-left:auto; }
+        .bot { background:white; color:#333; border-left:4px solid #1e3c72; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+        .input-area { padding:20px; background:white; border-top:1px solid #eee; }
+        input[type="text"] { width:75%; padding:15px; border:2px solid #eee; border-radius:25px; outline:none; font-size:16px; }
+        .send { width:20%; padding:15px; background:#1e3c72; color:white; border:none; border-radius:50%; cursor:pointer; margin-left:10px; font-size:18px; }
+        @media (max-width:768px) { .section h2{font-size:2rem;} .chatbox{width:calc(100vw-60px); right:30px; bottom:110px;} }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Changu Kana Thakur College</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="institutional_heads.html">Heads</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                 <li><a href="Admissions.html">Admission</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Courses Section -->
+    <section class="section">
+        <h2>Courses Offered</h2>
+        <div class="content-grid">
+            <div class="card">
+                <h3>🎓 Undergraduate Programs</h3>
+                <ul>
+                    <li>💻 B.Sc Information Technology (IT)</li>
+                    <li>💻 B.Sc Computer Science (CS)</li>
+                    <li>📊 Bachelor of Commerce (B.Com)</li>
+                    <li>📖 Bachelor of Arts (B.A)</li>
+                    <li>🧬 B.Sc Biotechnology</li>
+                    <li>🔬 B.Sc Microbiology</li>
+                    <li>🌿 B.Sc Botany</li>
+                    <li>📈 Bachelor of Management Studies (BMS)</li>
+                    <li>🏠 Interior Designing</li>
+                    <li>🐾 Zoology</li>
+                    <li>🏛️ Political Science</li>
+                    <li>🌾 Rural Development</li>
+                    <li>🏃 Physical Education</li>
+                    <li>🎖️ NSS / NCC Programs</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🎓 Postgraduate Programs</h3>
+                <ul>
+                    <li>💻 M.Sc Computer Science</li>
+                    <li>💻 M.Sc Information Technology</li>
+                    <li>📊 Master of Commerce (M.Com)</li>
+                    <li>📖 Master of Arts (M.A)</li>
+                    <li>🧬 M.Sc Biotechnology</li>
+                    <li>🔬 M.Sc Microbiology</li>
+                    <li>⚗️ M.Sc Analytical Chemistry</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🔬 Research Programs</h3>
+                <ul>
+                    <li>📚 Ph.D. in Business Policy & Administration</li>
+                    <li>📖 Ph.D. in Hindi Literature</li>
+                    <li>📑 Other Recognized Research Programs</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>📜 Diploma Programs</h3>
+                <ul>
+                    <li>💼 Diploma in Financial Management</li>
+                    <li>🏠 Diploma in Interior Design</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+   
+    
+
+
+    
+       
+</body>
+</html>

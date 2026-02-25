@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apply for Admission</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:120px 30px 30px 30px;
+}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(30,60,114,0.98);
+    padding:1rem 0;
+    z-index:1000;
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    padding:0 2rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:bold;
+    color:#ffd700;
+}
+
+.nav-menu{
+    list-style:none;
+    display:flex;
+    gap:2rem;
+}
+
+.nav-menu a{
+    color:white;
+    text-decoration:none;
+}
+
+/* FORM */
+.form-container{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:20px;
+    width:100%;
+    max-width:700px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#ffd700;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    font-weight:bold;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    margin-top:5px;
+}
+
+textarea{
+    resize:none;
+    height:80px;
+}
+
+.gender-group{
+    display:flex;
+    gap:20px;
+    margin-top:5px;
+}
+
+.error{
+    color:#ff4d4d;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.invalid{
+    border:2px solid red;
+}
+
+.submit-btn{
+    margin-top:20px;
+    background:#ffd700;
+    color:black;
+    padding:12px;
+    border:none;
+    width:100%;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.success-message{
+    display:none;
+    margin-top:15px;
+    text-align:center;
+    color:#00ff88;
+    font-weight:bold;
+}
+
+.view-data-btn{
+    margin-top:10px;
+    background:#00ff88;
+    color:black;
+    padding:10px;
+    border:none;
+    width:100%;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="nav-container">
+<div class="logo">Changu Kana Thakur College</div>
+<ul class="nav-menu">
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Courses</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#">Admission</a></li>
+</ul>
+</div>
+</nav>
+
+<div class="form-container">
+<h1>Apply for Admission</h1>
+
+<form id="admissionForm">
+
+<div class="form-group">
+<label>Full Name</label>
+<input type="text" id="fullName">
+<div class="error" id="nameError"></div>
+</div>
+
+<div class="form-group">
+<label>Father's Name</label>
+<input type="text" id="fatherName">
+<div class="error" id="fatherError"></div>
+</div>
+
+<div class="form-group">
+<label>Mother's Name</label>
+<input type="text" id="motherName">
+<div class="error" id="motherError"></div>
+</div>
+
+<div class="form-group">
+<label>Contact Number</label>
+<input type="text" id="contact">
+<div class="error" id="contactError"></div>
+</div>
+
+<div class="form-group">
+<label>Email Address</label>
+<input type="text" id="email">
+<div class="error" id="emailError"></div>
+</div>
+
+<div class="form-group">
+<label>Gender</label>
+<div class="gender-group">
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label>
+</div>
+<div class="error" id="genderError"></div>
+</div>
+
+<div class="form-group">
+<label>Date of Birth</label>
+<input type="date" id="dob">
+<div class="error" id="dobError"></div>
+</div>
+
+<div class="form-group">
+<label>Select Course</label>
+<select id="course">
+<option value="">-- Select Course --</option>
+<option>B.Sc IT</option>
+<option>B.Sc CS</option>
+<option>B.Com</option>
+<option>BMS</option>
+<option>BA</option>
+<option>M.Sc IT</option>
+<option>M.Sc CS</option>
+<option>M.Com</option>
+</select>
+<div class="error" id="courseError"></div>
+</div>
+
+<div class="form-group">
+<label>12th Percentage</label>
+<input type="number" id="percentage">
+<div class="error" id="percentError"></div>
+</div>
+
+<div class="form-group">
+<label>Address</label>
+<textarea id="address"></textarea>
+<div class="error" id="addressError"></div>
+</div>
+
+<button type="submit" class="submit-btn">Submit Application</button>
+
+<button type="button" class="view-data-btn" id="viewDataBtn" onclick="viewStoredData()">📋 View Stored Applications</button>
+
+<p class="success-message" id="successMessage">
+✅ Application Submitted Successfully! Data saved to Local Storage.
+</p>
+
+</form>
+</div>
+
+<script>
+// LOCAL STORAGE FUNCTIONS
+function saveToLocalStorage(formData) {
+    let applications = JSON.parse(localStorage.getItem('admissionApplications')) || [];
+    applications.push({
+        id: Date.now(),
+        timestamp: new Date().toLocaleString(),
+        ...formData
+    });
+    localStorage.setItem('admissionApplications', JSON.stringify(applications));
+}
+
+function loadFromLocalStorage() {
+    const savedData = localStorage.getItem('admissionApplications');
+    if (savedData) {
+        document.getElementById('viewDataBtn').style.display = 'block';
+    }
+}
+
+function viewStoredData() {
+    const applications = JSON.parse(localStorage.getItem('admissionApplications')) || [];
+    
+    if (applications.length === 0) {
+        alert('No applications stored yet!');
+        return;
+    }
+    
+    let dataDisplay = '📋 STORED APPLICATIONS:\n\n';
+    applications.forEach((app, index) => {
+        dataDisplay += `Application ${index + 1} (${app.timestamp}):\n`;
+        dataDisplay += `Name: ${app.fullName}\n`;
+        dataDisplay += `Course: ${app.course}\n`;
+        dataDisplay += `Email: ${app.email}\n`;
+        dataDisplay += `Contact: ${app.contact}\n`;
+        dataDisplay += `Percentage: ${app.percentage}%\n`;
+        dataDisplay += `Gender: ${app.gender}\n\n`;
+        dataDisplay += '─'.repeat(50) + '\n\n';
+    });
+    
+    alert(dataDisplay);
+}
+
+function clearLocalStorage() {
+    if (confirm('Are you sure you want to delete all stored applications?')) {
+        localStorage.removeItem('admissionApplications');
+        document.getElementById('viewDataBtn').style.display = 'none';
+        alert('All stored data cleared!');
+    }
+}
+
+// FORM VALIDATION AND SUBMISSION
+const form = document.getElementById("admissionForm");
+const successMessage = document.getElementById("successMessage");
+
+// Minimum age 17
+const today = new Date();
+const maxDate = new Date(today.getFullYear() - 17, today.getMonth(), today.getDate());
+document.getElementById("dob").max = maxDate.toISOString().split("T")[0];
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let isValid = true;
+
+    // Clear previous errors
+    document.querySelectorAll(".error").forEach(el => el.textContent = "");
+    document.querySelectorAll("input, textarea, select").forEach(el => el.classList.remove("invalid"));
+
+    const namePattern = /^[A-Za-z ]{3,}$/;
+    const gmailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+    // Get values
+    const fullName = document.getElementById("fullName").value.trim();
+    const fatherName = document.getElementById("fatherName").value.trim();
+    const motherName = document.getElementById("motherName").value.trim();
+    const contact = document.getElementById("contact").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const dob = document.getElementById("dob").value;
+    const course = document.getElementById("course").value;
+    const percentage = document.getElementById("percentage").value;
+    const address = document.getElementById("address").value.trim();
+    const gender = document.querySelector("input[name='gender']:checked")?.value;
+
+    // Validation logic (same as before)
+    if(!namePattern.test(fullName)){
+        document.getElementById("nameError").textContent="Enter valid full name (letters only)";
+        document.getElementById("fullName").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(!namePattern.test(fatherName)){
+        document.getElementById("fatherError").textContent="Enter valid father's name (letters only)";
+        document.getElementById("fatherName").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(!namePattern.test(motherName)){
+        document.getElementById("motherError").textContent="Enter valid mother's name (letters only)";
+        document.getElementById("motherName").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(!/^[0-9]{10}$/.test(contact)){
+        document.getElementById("contactError").textContent="Contact must be exactly 10 digits";
+        document.getElementById("contact").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(!gmailPattern.test(email)){
+        document.getElementById("emailError").textContent="Email must be a valid @gmail.com address";
+        document.getElementById("email").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(!gender){
+        document.getElementById("genderError").textContent="Please select gender";
+        isValid=false;
+    }
+
+    if(dob===""){
+        document.getElementById("dobError").textContent="Please select Date of Birth";
+        document.getElementById("dob").classList.add("invalid");
+        isValid=false;
+    } else {
+        const dobValue = new Date(dob);
+        if(dobValue > maxDate){
+            document.getElementById("dobError").textContent="You must be at least 17 years old for admission";
+            document.getElementById("dob").classList.add("invalid");
+            isValid=false;
+        }
+    }
+
+    if(course===""){
+        document.getElementById("courseError").textContent="Please select a course";
+        document.getElementById("course").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(percentage === "" || percentage < 50 || percentage > 100){
+        document.getElementById("percentError").textContent="Admission allowed only if percentage is 50% or above";
+        document.getElementById("percentage").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(address.length < 10){
+        document.getElementById("addressError").textContent="Address must be at least 10 characters";
+        document.getElementById("address").classList.add("invalid");
+        isValid=false;
+    }
+
+    if(isValid){
+        // SAVE TO LOCAL STORAGE
+        const formData = {
+            fullName,
+            fatherName,
+            motherName,
+            contact,
+            email,
+            gender,
+            dob,
+            course,
+            percentage,
+            address
+        };
+        
+        saveToLocalStorage(formData);
+        
+        successMessage.style.display="block";
+        form.reset();
+        
+        // Show view data button
+        document.getElementById('viewDataBtn').style.display = 'block';
+    }
+});
+
+// Load existing data on page load
+loadFromLocalStorage();
+
+// Add clear data functionality (optional)
+window.clearData = function() {
+    clearLocalStorage();
+};
+</script>
+</body>
+</html>

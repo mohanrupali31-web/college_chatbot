@@ -1,0 +1,385 @@
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Institutional Heads - Changu Kana Thakur College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(30, 60, 114, 0.98);
+            z-index: 1000;
+            padding: 1rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700 !important;
+            text-decoration: none !important;
+            cursor: pointer;
+            padding: 10px 0;
+        }
+
+        .logo:hover {
+            color: #fff !important;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: white !important;
+            text-decoration: none !important;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: block;
+            cursor: pointer !important;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700 !important;
+            background: rgba(255,215,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        
+        /* Section */
+        .section {
+            padding: 6rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            scroll-margin-top: 80px;
+        }
+        
+        .section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            color: #ffd700;
+        }
+        
+        /* Cards */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .faculty-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .faculty-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffd700, #ffed4a);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">Changu Kana Thakur College</div>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="institutional-heads.html"> Heads</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="Admissions.html">Admission</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Institutional Heads Section -->
+<section class="section">
+    <h2>Institutional Heads</h2>
+    <div class="faculty-grid">
+        <div class="faculty-card">
+            <div class="faculty-photo">🏛️</div>
+            <h3>At Sanstha Level</h3>
+            <p>Hon'ble Shri. Ramsheth Thakur<br>(EX.M.P & Chairman, J.B.S.P Sanstha)</p>
+        </div>
+        <div class="faculty-card">
+            <div class="faculty-photo">🎓</div>
+            <h3>At College Level</h3>
+            <p>Prof.(Dr.) Sanjay K. Patil<br>(Principal)</p>
+        </div>
+    </div>
+</section>
+<script>
+       function toggleChat() {
+    const chatbox = document.getElementById('chatbox');
+    chatbox.classList.toggle('show');
+}
+
+function sendMsg() {
+    let input = document.getElementById('msgInput');
+    let messages = document.getElementById('messages');
+    let msg = input.value.trim();
+    
+    if (!msg) return;
+
+    // 1. Display User Message
+    messages.innerHTML += `<div class="msg user">${msg}</div>`;
+    input.value = '';
+    
+    // Scroll to bottom
+    messages.scrollTop = messages.scrollHeight;
+
+    // 2. Process Response
+    setTimeout(function() {
+        let reply = getSmartResponse(msg.toLowerCase());
+        
+        messages.innerHTML += `<div class="msg bot">${reply}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+        
+        // 3. Optional: Text-to-Speech (Improves "Speech Technology")
+        speak(reply);
+        
+    }, 600);
+}
+
+// Advanced Response Logic
+function getSmartResponse(userInput) {
+    const data = {
+        greetings: {
+            patterns: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'],
+            response: "Welcome to Changu Kana Thakur College! 🎓 How can I assist you with admissions or courses today?"
+        },
+        heads: {
+            patterns: ['head', 'principal', 'chairman', 'ramsheth', 'sanjay patil', 'who is in charge'],
+            response: "<b>Institutional Heads:</b><br>1️⃣ Sanstha: Hon'ble Shri. Ramsheth Thakur (Chairman, J.B.S.P Sanstha)<br>2️⃣ College: Prof. (Dr.) Sanjay K. Patil (Principal)"
+        },
+        courses: {
+            patterns: ['course', 'study', 'degree', 'program', 'b.sc', 'b.com', 'm.sc', 'phd'],
+            response: "We offer a wide range of programs:<br>• <b>UG:</b> CS, IT, Biotech, BMS, B.Com, B.A<br>• <b>PG:</b> M.Sc (IT/CS/Micro), M.Com, M.A<br>• <b>Research:</b> Ph.D. in Business & Hindi. <br>Need specifics on a stream?"
+        },
+        admission: {
+            patterns: ['apply', 'admission', 'enroll', 'form', 'register', 'join'],
+            response: "Admissions are currently open! You can <a href='https://enrollonline.co.in/Registration/Apply/CKT' target='_blank' style='color:#1e3c72; font-weight:bold;'>Apply Online Here</a> or contact the office at +91-9876543210."
+        },
+        contact: {
+            patterns: ['contact', 'call', 'email', 'address', 'location', 'phone', 'where'],
+            response: "📍 <b>Location:</b> New Panvel, Maharashtra.<br>📧 <b>Email:</b> admission@cktcollege.edu.in<br>📞 <b>Phone:</b> (022) 27464193"
+        },
+        fees: {
+            patterns: ['fee', 'cost', 'price', 'payment', 'scholarship'],
+            response: "Fees vary by course and category (Open/Reserved). Please visit the administrative office or check the prospectus for the latest fee structure."
+        }
+    };
+
+    // Find the best match based on pattern overlap
+    for (let key in data) {
+        if (data[key].patterns.some(p => userInput.includes(p))) {
+            return data[key].response;
+        }
+    }
+
+    return "I'm not sure I understand. Could you try asking about 'Admissions', 'Courses', or 'Principal'?";
+}
+
+// Speech Synthesis (The "Speech Technology" Upgrade)
+function speak(text) {
+    // Remove HTML tags for clean speech
+    const cleanText = text.replace(/<[^>]*>?/gm, '');
+    
+    if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.rate = 1.0; 
+        utterance.pitch = 1.0;
+        // Optional: window.speechSynthesis.speak(utterance); 
+        // Note: Browsers often block auto-speech unless triggered by a click.
+    }
+}
+ 
+
+    
+        // ================= SCROLL FUNCTIONS =================
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+            // Close chat if open
+            if (chatbox.classList.contains('show')) toggleChat();
+        }
+
+        // ================= CHAT FUNCTIONS =================
+        const messages = document.getElementById('messages');
+        const msgInput = document.getElementById('msgInput');
+        const chatbox = document.getElementById('chatbox');
+
+        function toggleChat() {
+            chatbox.classList.toggle('show');
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') sendMsg();
+        }
+
+        function sendMsg() {
+            const userMsg = msgInput.value.trim();
+            if (!userMsg) return;
+
+            messages.innerHTML += `<div class="msg user">${userMsg}</div>`;
+            msgInput.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'msg bot';
+            typingDiv.id = 'typing';
+            typingDiv.innerHTML = '<div style="opacity: 0.7;">Assistant is typing...</div><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>';
+            messages.appendChild(typingDiv);
+            messages.scrollTop = messages.scrollHeight;
+
+            setTimeout(() => {
+                typingDiv.remove();
+                const lowerMsg = userMsg.toLowerCase();
+                let botReply = getBotResponse(lowerMsg);
+                messages.innerHTML += `<div class="msg bot">${botReply}</div>`;
+                messages.scrollTop = messages.scrollHeight;
+                speak(botReply);
+            }, 1200);
+        }
+
+        function getBotResponse(msg) {
+            if (msg.includes('course') || msg.includes('courses')) {
+                return `🎓 <strong>We offer:</strong> B.Sc, B.Com, BMS, BAF, BBI, BA, M.Sc, M.Com and many more! Click "Courses" above 👆`;
+            }
+            else if (msg.includes('admission')) {
+                return `📝 Admissions open! Click "Admissions" button in navbar to apply instantly!`;
+            }
+            else if (msg.includes('fee') || msg.includes('fees')) {
+                return `💰 Fees: B.Sc ₹25k-45k | B.Com ₹30k | BMS ₹60k/year. Contact office for details: 022-2745 2794`;
+            }
+            else if (msg.includes('principal') || msg.includes('head')) {
+                return `👨‍🎓 Principal: Dr. Parag N. Chaudhari. See "Institutional Heads" section above!`;
+            }
+            else if (msg.includes('contact')) {
+                return `📞 022-2745 2794 | 📧 cktcollege@gmail.com | 📍 New Panvel. Full details in Contact section!`;
+            }
+            else if (msg.includes('hello') || msg.includes('hi')) {
+                return `Namaste! 🙏 How can I help? Try "courses", "admissions", "fees" or "principal"`;
+            }
+            else {
+                return `Thanks! 👆 Use navbar links or ask about "courses", "admissions", "fees", "principal" or "contact"`;
+            }
+        }
+
+        // ================= VOICE =================
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition;
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-IN';
+            recognition.onresult = (event) => {
+                msgInput.value = event.results[0][0].transcript;
+                sendMsg();
+            };
+        }
+
+        function startVoice() {
+            if (recognition) recognition.start();
+        }
+
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-IN';
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ================= MODAL =================
+        function openAdmission() {
+            document.getElementById('admissionModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAdmission() {
+            document.getElementById('admissionModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function saveAdmission() {
+            const msg = document.getElementById('admissionMsg');
+            msg.style.display = 'block';
+            msg.style.color = '#28a745';
+            msg.innerHTML = '✅ Submitted successfully! We\'ll contact you within 24 hours 🎉';
+            
+            setTimeout(() => {
+                closeAdmission();
+                msg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Close on outside click
+        window.onclick = (e) => {
+            if (e.target.id === 'admissionModal') closeAdmission();
+        };
+
+</script>
+</body>
+</html>
